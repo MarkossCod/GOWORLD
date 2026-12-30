@@ -1,0 +1,92 @@
+/* Tarefas até o embarque */
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin:6px 0 18px}
+.page-head h1{font-size:clamp(22px,2.4vw,30px)}
+.page-head p{margin:6px 0 0;color:var(--soft);max-width:60em}
+.lnk{border:0;background:none;color:var(--blue);font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+
+/* topo: progresso + fase de agora */
+.tk-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:22px}
+.tk-prog{display:flex;align-items:center;gap:26px;padding:22px 26px}
+.ringw{position:relative;flex:none;width:124px;height:124px}
+.ring{width:100%;height:100%;rotate:-90deg;overflow:visible}
+.ring circle{fill:none;stroke-width:9}
+.ring .bg{stroke:#e6edfb}
+.ring .fg{stroke:var(--blue);stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset .6s cubic-bezier(.22,1,.36,1),stroke .4s}
+.ringtx{position:absolute;inset:0;display:grid;align-content:center;place-items:center;text-align:center;line-height:1.05}
+.ringtx b{font:800 25px var(--head);letter-spacing:-.02em}
+.ringtx small{color:var(--soft);font-size:11.5px;font-weight:600;margin-top:2px}
+.tk-prog .tx{flex:1;min-width:0}
+.tx-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tk-prog h3{font-size:20px}
+.ok{display:none;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;background:#fff3c2;color:#7a5d00}
+.tk-prog .tx{padding-left:26px;border-left:1px solid var(--line)}
+.info{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.info li{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:14.5px}
+.info b{color:var(--ink);font-weight:800}
+.ii{width:30px;height:30px;border-radius:9px;display:grid;place-content:center;flex:none;background:#e6edfb;color:var(--blue)}
+.ii.sun{background:#fff3c2;color:#7a5d00}
+.ii svg{width:16px;height:16px}
+/* tudo feito: amarelo solar */
+.tk-prog.full .ring .fg{stroke:var(--sun)}
+.tk-prog.full .ring .bg{stroke:#fff3c2}
+.tk-prog.full .ok{display:inline-block;animation:gw-pop .35s ease}
+.tk-now{display:flex;gap:14px;align-items:flex-start;border-left:5px solid var(--blue)}
+.tk-now .ic{width:44px;height:44px;border-radius:13px;display:grid;place-content:center;flex:none;background:#e6edfb;color:var(--blue)}
+.tk-now small{color:var(--soft);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.tk-now h3{font-size:20px;margin:2px 0}
+.tk-now p{margin:0 0 8px;color:var(--soft)}
+.tk-now.late{border-left-color:#ff6b4a}.tk-now.late .ic{background:#ffe9e3;color:#e2522f}
+.tk-now.calm{border-left-color:var(--sun)}.tk-now.calm .ic{background:#fff3c2;color:#7a5d00}
+
+/* linha do tempo das fases */
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.ph{position:relative;animation:ph-in .5s cubic-bezier(.22,1,.36,1) var(--d,0ms) backwards;scroll-margin-top:calc(var(--hdr) + 16px)}
+@keyframes ph-in{from{opacity:0;translate:0 10px}}
+.ph>.card{height:100%;transition:box-shadow .25s,border-color .25s}
+.ph h3{font-size:18px}
+.bdg{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px;background:var(--panel2);color:var(--soft)}
+.mini i{display:block;height:100%;border-radius:4px;background:#1644b0;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.ph.current>.card{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 12%,transparent)}
+.ph.current .bdg{background:#e6edfb;color:var(--blue)}
+.ph.late>.card{border-color:#ffb8a6}
+.ph.late .bdg{background:#ffe9e3;color:#d4471f}
+.ph.done .bdg{background:#fff3c2;color:#7a5d00}
+.ph.done>.card{border-color:#f5d77a}
+.ph.done .mini i{background:var(--sun)}
+
+.ph header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ph header small{display:block;color:var(--soft);font-size:13px}
+.days{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:700;color:var(--blue);background:#eef3fd;border-radius:8px;padding:3px 8px}
+.days svg{width:13px;height:13px}
+.ph.late .days{color:#d4471f;background:#ffe9e3}.ph.done .days{color:#7a5d00;background:#fff7d6}
+.mini{height:6px;border-radius:4px;background:var(--panel2);margin:12px 0 6px;overflow:hidden}
+
+/* checkbox animado (do anexo, nas cores do sistema) */
+.tasks{list-style:none;margin:0;padding:0}
+.task-checkbox{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.checkbox-label{display:flex;align-items:flex-start;cursor:pointer;font-size:15px;color:var(--ink);font-weight:500;transition:all .2s ease;padding:8px;margin:0 -8px;border-radius:10px;user-select:none}
+.checkbox-label:hover{background:rgba(22,68,176,.05)}
+.checkbox-box{position:relative;width:22px;height:22px;flex:none;border:2px solid #d1d5db;border-radius:6px;margin:1px 12px 0 0;transition:all .3s cubic-bezier(.4,0,.2,1);background:#fff;display:flex;align-items:center;justify-content:center}
+.checkbox-fill{position:absolute;inset:0;background:linear-gradient(135deg,#1644b0 0%,#0f3289 100%);transform:scale(0);transition:all .4s cubic-bezier(.68,-.55,.265,1.55);border-radius:4px;opacity:0}
+.checkmark{position:relative;z-index:2;display:flex;opacity:0;transform:scale(.3) rotate(20deg);transition:all .5s cubic-bezier(.68,-.55,.265,1.55)}
+.check-icon{width:14px;height:14px;fill:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
+.success-ripple{position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,212,0,.55);border-radius:50%;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+/* risco que acompanha o texto mesmo quando quebra em duas linhas */
+.checkbox-text{transition:color .3s ease}
+.checkbox-text>span{background:linear-gradient(#8a93a8,#8a93a8) 0 58%/0 2px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .4s ease}
+.checkbox-label:hover .checkbox-box{border-color:#1644b0;box-shadow:0 0 0 2px rgba(22,68,176,.12)}
+.task-checkbox:focus-visible+.checkbox-label{outline:2px solid var(--blue);outline-offset:2px}
+.task-checkbox:checked+.checkbox-label .checkbox-box{border-color:#1644b0;background:#1644b0;box-shadow:0 4px 12px rgba(22,68,176,.3),0 0 0 2px rgba(22,68,176,.18)}
+.task-checkbox:checked+.checkbox-label .checkbox-fill{transform:scale(1);opacity:1}
+.task-checkbox:checked+.checkbox-label .checkmark{opacity:1;transform:scale(1) rotate(0);animation:checkPop .3s ease-out .2s}
+.task-checkbox:checked+.checkbox-label .success-ripple{animation:rippleSuccess .6s ease-out}
+.task-checkbox:checked+.checkbox-label .checkbox-text{color:var(--soft)}
+.task-checkbox:checked+.checkbox-label .checkbox-text>span{background-size:100% 2px}
+.checkbox-label:active .checkbox-box{transform:scale(.95)}
+.task-checkbox:disabled+.checkbox-label{cursor:default}
+.task-checkbox:disabled+.checkbox-label:hover{background:none}
+@keyframes checkPop{50%{transform:scale(1.2) rotate(-5deg)}}
+@keyframes rippleSuccess{0%{width:0;height:0;opacity:.6}70%{width:50px;height:50px;opacity:.3}100%{width:60px;height:60px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.checkbox-fill,.checkmark,.checkbox-text{transition:none}.task-checkbox:checked+.checkbox-label .checkmark,.task-checkbox:checked+.checkbox-label .success-ripple{animation:none}}
+@media(max-width:900px){.tk-top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.tk-prog .tx{padding-left:14px}.tk-prog{gap:14px;padding:18px}.ringw{width:92px;height:92px}.ringtx b{font-size:20px}}

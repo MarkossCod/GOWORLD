@@ -1,0 +1,80 @@
+/* Início — hero ilustrado adaptado do bloco "Brusha" (lm-*), nas cores GoWorld.
+   Tudo dentro do hero é medido em --u (1% da largura do card), então texto,
+   espaçamento e ilustração crescem juntos. */
+/* Ocupa a tela inteira abaixo da barra do topo, de ponta a ponta */
+.lm-card{position:relative;isolation:isolate;display:flex;flex-direction:column;overflow:hidden;background:#fbf8f1;container-type:inline-size;--u:1cqw;min-height:calc(100svh - var(--hdr))}
+@media(min-width:1024px){.lm-card{--u:min(1cqw,1.5625svh);height:calc(100svh - var(--hdr));min-height:560px}}
+.is-home{background:#fbf8f1}
+
+/* Entrada de cada peça: aparece deslizando (CSS, toca já na primeira pintura) */
+.lm-enter{animation:lm-enter var(--lm-dur,.75s) cubic-bezier(.22,1,.36,1) var(--lm-delay,0s) backwards}
+@keyframes lm-enter{from{opacity:0;translate:0 var(--lm-y,16px);scale:var(--lm-s,1)}}
+
+/* Granulado de papel sobre o card */
+.lm-grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.2}
+
+.lm-pad-x{padding-left:max(20px,calc(3*var(--u)));padding-right:max(20px,calc(3*var(--u)))}
+.lm-copy{position:relative;z-index:10;padding-top:max(28px,calc(3.4*var(--u)));padding-bottom:28px;pointer-events:none}
+.lm-copy :is(h1,p,a,button,.lm-kicker){pointer-events:auto}
+.lm-kicker{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--blue);margin-bottom:max(12px,calc(1.2*var(--u)))}
+.lm-kicker b{background:var(--blue);color:var(--sun);border-radius:99px;padding:1px 8px;font-size:12px}
+.lm-headline{display:flex;flex-direction:column;font-family:var(--display);font-weight:800;font-size:calc(13cqw - 1px);line-height:.9;letter-spacing:-.015em;text-transform:uppercase;color:var(--blue);margin:0}
+.lm-headline>span{display:block;overflow:hidden;padding:.06em 0;margin:-.06em 0}
+.lm-headline>span:nth-child(2){color:var(--ink)}
+.lm-headline>span:nth-child(2) em{font-style:normal;color:var(--blue);-webkit-text-stroke:0}
+.lm-description{font-size:16px;line-height:1.4;color:#43496a;margin:max(14px,calc(1.1*var(--u))) 0 0;max-width:560px}
+.lm-description b{color:var(--ink)}
+.lm-ctas{margin-top:max(18px,calc(1.5*var(--u)));display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.lm-ctas .btn{border-radius:99px;padding-inline:max(22px,calc(1.8*var(--u)));min-height:max(46px,calc(3*var(--u)))}
+.lm-link{font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px;background:none;border:0;cursor:pointer;padding:0}
+.lm-link:hover{color:var(--blue)}
+
+/* Ilustração: faixa 1424×457 presa no pé do card */
+.lm-illustration{position:relative;width:240%;margin-left:-62%;margin-top:auto;aspect-ratio:1424/457;pointer-events:none;user-select:none}
+.lm-illustration svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lm-illustration .lm-touch{pointer-events:visiblePainted}
+@media(min-width:480px){.lm-illustration{width:190%;margin-left:-40%}}
+@media(min-width:640px){.lm-illustration{width:165%;margin-left:-28%}}
+@media(min-width:768px){
+  .lm-headline{font-size:calc(8.4*var(--u) - 1px)}
+  .lm-description{font-size:clamp(15px,calc(1.32*var(--u)),21px);line-height:1.3;max-width:none}
+  .lm-copy{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:calc(25*var(--u))}
+  .lm-illustration{position:absolute;left:0;bottom:0;width:100%;margin:0}
+}
+@media(min-width:1024px){.lm-illustration{left:50%;width:calc(100*var(--u));translate:-50% 0}}
+@media(min-width:768px) and (orientation:portrait){.lm-headline{font-size:calc(10*var(--u) - 1px)}.lm-copy{padding-bottom:calc(36*var(--u))}.lm-illustration{left:-32%;width:175%;translate:none}}
+
+/* Movimentos em loop (param com movimento reduzido) */
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--d,2.4s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes sway{from{rotate:calc(var(--a,3deg) * -1)}to{rotate:var(--a,3deg)}}
+.float{animation:float 2.6s ease-in-out infinite alternate}
+@keyframes float{from{translate:0 -5px}to{translate:0 5px}}
+.spin{transform-box:view-box;transform-origin:118px 96px;animation:spin 60s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.drift{animation:drift var(--d,6s) linear infinite}
+.drift.rev{animation-direction:reverse}
+@keyframes drift{to{translate:-80px 0}}
+.globe-bob{transform-box:fill-box;transform-origin:50% 100%;animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{from{translate:0 0}to{translate:0 -8px}}
+.pop{transform-box:fill-box;transform-origin:center;transition:scale .35s cubic-bezier(.22,1,.36,1)}
+.pop:hover{scale:1.12}
+#sunEyes{transition:transform .25s ease-out}
+/* novos elementos de viagem */
+.globe-tilt{transform-box:fill-box;transform-origin:50% 60%;animation:tilt 6s ease-in-out infinite alternate}
+@keyframes tilt{from{rotate:-4deg}to{rotate:4deg}}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out var(--dl,0s) infinite}
+@keyframes twinkle{0%,100%{scale:.4;opacity:.3}50%{scale:1;opacity:1}}
+.cloud{animation:cloud var(--d,10s) ease-in-out infinite alternate}
+@keyframes cloud{from{translate:-14px 0}to{translate:14px 0}}
+.balloon{transform-box:fill-box;transform-origin:50% 100%;animation:balloon 7s ease-in-out infinite alternate}
+@keyframes balloon{0%{translate:0 0;rotate:-3deg}100%{translate:-10px 14px;rotate:3deg}}
+.bird{transform-box:fill-box;transform-origin:center;animation:flap .9s ease-in-out var(--dl,0s) infinite alternate}
+@keyframes flap{to{scale:1 .45}}
+.pin{transform-box:fill-box;transform-origin:50% 100%;animation:pin 1.8s cubic-bezier(.3,0,.3,1) var(--dl,0s) infinite}
+@keyframes pin{0%,60%,100%{translate:0 0}30%{translate:0 -10px}}
+.boat{transform-box:fill-box;transform-origin:50% 100%;animation:boat 3.2s ease-in-out infinite alternate}
+@keyframes boat{0%{rotate:-5deg;translate:0 1px}100%{rotate:5deg;translate:6px -2px}}
+@media(prefers-reduced-motion:reduce){.lm-enter,.sway,.float,.spin,.drift,.globe-bob,.globe-tilt,.twinkle,.cloud,.balloon,.bird,.pin,.boat{animation:none}}
+
+/* Peças extras do céu: só onde sobra espaço à direita do texto */
+@media(max-width:1023px){.sky-extra{display:none}}

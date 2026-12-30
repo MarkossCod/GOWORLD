@@ -1,0 +1,85 @@
+/* PDF do roteiro — A4, com as cores e fontes do GoWorld */
+:root{--blue:#1644b0;--blue-deep:#0f3289;--ocean:#0063d8;--sun:#ffd400;--cream:#fbf8f1;--ink:#131c45;--soft:#5f6b8c;--line:#e2e8f3;--panel2:#eef2fa}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0}
+body{background:#e9edf5;color:var(--ink);font:10.5pt/1.45 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0}
+svg.i{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+a{color:var(--blue);text-decoration:none}
+
+/* barra da prévia (some na impressão) */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line);font-size:14px;box-shadow:0 6px 20px -14px #0005}
+.bar .sp{flex:1}
+.b{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;border:0;background:var(--sun);color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.b.ghost{background:#fff;border:1px solid var(--line)}
+.b svg{width:16px;height:16px}
+
+/* folha */
+.doc{width:210mm;min-height:297mm;margin:20px auto;padding:14mm 14mm 12mm;background:#fff;box-shadow:0 10px 40px -20px #0004}
+@page{size:A4;margin:12mm 12mm 14mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8pt Inter,sans-serif;color:#5f6b8c}@bottom-left{content:"GoWorld · Roteiro de viagem";font:8pt Inter,sans-serif;color:#5f6b8c}}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .doc{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+  .break{break-before:page}
+}
+
+/* capa / cabeçalho */
+.cover{position:relative;overflow:hidden;border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,var(--blue),var(--ocean));color:#fff;margin-bottom:16px}
+.cover::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgb(255 212 0/.55),transparent 70%)}
+.cover.slim{padding:14px 18px}
+.brand{display:flex;align-items:center;gap:8px;font:800 15pt "Baloo 2",sans-serif;color:var(--sun);position:relative;z-index:1}
+.brand img{width:34px;height:34px;border-radius:50%;background:#fff;padding:2px}
+.title{position:relative;z-index:1;margin-top:10px}
+.title small{font-size:8pt;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffffffb0}
+.title h1{font-size:24pt;line-height:1.1;margin:2px 0 4px}
+.title p{margin:0;color:#ffffffd9}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.stats div{background:#ffffff1f;border:1px solid #ffffff33;border-radius:12px;padding:8px 10px}
+.stats .hl{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.stats small{display:block;font-size:7.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.stats b{font:800 14pt "Plus Jakarta Sans",sans-serif}
+.route{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;font-weight:600}
+.route small{font-size:7.5pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffffffb0;margin-right:4px}
+.route span{background:#fff;color:var(--blue);border-radius:99px;padding:2px 10px;font-size:9pt}
+.route i{font-style:normal;color:var(--sun)}
+.note{position:relative;z-index:1;margin:10px 0 0;font-size:8.5pt;color:#ffffffcc}
+
+/* dias */
+.day{margin-bottom:14px;break-inside:auto}
+.day>header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;margin-bottom:6px;border-bottom:2px solid var(--blue);break-after:avoid}
+.num{background:var(--blue);color:var(--sun);font:800 9pt "Plus Jakarta Sans",sans-serif;padding:3px 10px;border-radius:99px}
+.num.alt{background:var(--sun);color:var(--ink)}
+.day h2{font-size:12.5pt}
+.cities{display:inline-flex;align-items:center;gap:4px;font-size:9pt;color:var(--soft)}
+.dtotal{margin-left:auto;font:800 10pt "Plus Jakarta Sans",sans-serif;background:#fff6cc;padding:2px 10px;border-radius:99px}
+.free{margin:4px 0 0;padding:10px 12px;border:1.5px dashed var(--line);border-radius:10px;color:var(--soft);font-size:9.5pt}
+
+table{width:100%;border-collapse:separate;border-spacing:0 5px}
+thead th{text-align:left;font-size:7.5pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding:0 10px}
+tbody tr{break-inside:avoid}
+tbody td{background:#f7f9fd;padding:8px 10px;vertical-align:top;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+tbody td:first-child{border-left:4px solid var(--k);border-radius:10px 0 0 10px}
+tbody td:last-child{border-right:1px solid var(--line);border-radius:0 10px 10px 0}
+.c-time{width:22mm;white-space:nowrap}
+.c-time b{display:block;font:800 11pt "Plus Jakarta Sans",sans-serif;color:var(--blue)}
+.c-time small{color:var(--soft);font-size:8.5pt}
+.c-cost{width:32mm;text-align:right;font-weight:700;white-space:nowrap}
+.ev-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ev-top b{font-size:10.5pt}
+.kind{font-size:7pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:6px;color:var(--k);background:color-mix(in srgb,var(--k) 13%,#fff)}
+.st{font-size:7.5pt;font-weight:700;padding:1px 8px;border-radius:99px}
+.st.ok{color:#15803d;background:#dcfce7}
+.st.site{color:#8a5b00;background:#fff3c2}
+.st.todo{color:var(--soft);background:var(--panel2)}
+.meta{margin-top:3px;font-size:9pt;color:var(--soft)}
+.notes{margin:4px 0 0;font-size:9pt;color:#333c5e}
+.links{margin-top:4px;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:8.5pt;color:var(--soft)}
+
+.unsched{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.unsched li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:#f7f9fd;border:1px solid var(--line);border-left:4px solid var(--k);break-inside:avoid}
+.unsched small{color:var(--soft)}
+.unsched em{margin-left:auto;font-style:normal;font-weight:700}
+
+.foot{display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:8pt;color:var(--soft)}
+.foot img{width:16px;height:16px}
